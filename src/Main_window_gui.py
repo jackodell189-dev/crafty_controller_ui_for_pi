@@ -7,14 +7,12 @@ screen =  pygame.display.set_mode((480,320))
 pygame.display.set_caption('Pi_Contoller')
 clock=pygame.time.Clock()
 font = pygame.font.SysFont(None, 28)
-text = font.render("Create Server", True, (255, 255, 255))
-text_rect = text.get_rect(center=(240, 160))
-screen.blit(text, text_rect)
+
 
 
 current_screen = 'home'
 
-selected_type ='Vanilla'
+selected_type = None
 
 
 back_rect = pygame.Rect(20,240,120,50)
@@ -29,28 +27,40 @@ running = True
 while  running:
     for event in pygame.event.get():
         if event.type==pygame.MOUSEBUTTONDOWN:
-            if button_rect.collidepoint(event.pos) and current_screen =='home':
-                print('Created Server')
-                current_screen = 'create'
-            if servers_rect.collidepoint(event.pos) and current_screen == 'home':
-                print('My Servers clicked')
-                current_screen = 'server'
-            if back_rect.collidepoint(event.pos) and current_screen != 'home':
-                print('back button')
-                current_screen='home'
+            if current_screen =='home':
+                if button_rect.collidepoint(event.pos):
+                    print('Created Server')
+                    current_screen = 'create'
+                if servers_rect.collidepoint(event.pos):
+                    print('My Servers clicked')
+                    current_screen = 'server'
+                if back_rect.collidepoint(event.pos):
+                    print('back button')
+                    current_screen='home'
 
 #Server Creation ui
-            if  vanilla_rect.collidepoint(event.pos) and current_screen =='create':
-                print('Vanilla Server')
-                selected_type ='Vanilla'
-                
-            if fabric_rect.collidepoint(event.pos) and current_screen == 'create':
-                print('Fabric Server')
-                selected_type = 'Fabric'
+            elif current_screen =='create':
+                if back_rect.collidepoint(event.pos):
+                    current_screen = 'home'
+                if  vanilla_rect.collidepoint(event.pos):
+                    print('Vanilla Server')
+                    selected_type ='Vanilla'
+                    
+                if fabric_rect.collidepoint(event.pos):
+                    print('Fabric Server')
+                    selected_type = 'Fabric'
 
-            if paper_rect.collidepoint(event.pos) and current_screen == 'create':
-                print('Paper Server')
-                selected_type = 'Paper'
+                if paper_rect.collidepoint(event.pos):
+                    print('Paper Server')
+                    selected_type = 'Paper'
+                
+
+
+
+
+            elif current_screen == 'server':
+                if back_rect.collidepoint(event.pos):
+                    current_screen = 'home'
 
             
 
@@ -70,9 +80,9 @@ while  running:
     elif current_screen =='create':
         ui.draw_button(screen,font,back_rect,'Back')
         ui.draw_text(screen,font,'Create Server', (240,40))
-        ui.draw_button(screen,font,vanilla_rect,'Vanilla')
-        ui.draw_button(screen,font,paper_rect,'Paper')
-        ui.draw_button(screen,font,fabric_rect,'Fabric')
+        ui.draw_button(screen,font,vanilla_rect,'Vanilla', selected_type=='Vanilla')
+        ui.draw_button(screen,font,paper_rect,'Paper', selected_type == 'Paper')
+        ui.draw_button(screen,font,fabric_rect,'Fabric', selected_type == 'Fabric')
     elif current_screen =='server':
         ui.draw_button(screen,font,back_rect,'Back')
         ui.draw_text(screen,font,'My Servers',(240,40))
